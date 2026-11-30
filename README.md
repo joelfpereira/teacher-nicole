@@ -1,3 +1,3 @@
-# Teacher Nicole v1.4.3
+# Teacher Nicole v1.5
 
-Two focused public-homepage layout refinements on v1.4.2. The three English that fits you audience cards are forced to remain in one horizontal row across normal desktop/laptop widths and only stack below 740 px. Meet Nicole is tightened into one cohesive left-aligned reading block, combining the descriptive paragraphs and replacing the detached quote box with a subtle emphasized closing sentence. All wording and authenticated functionality remain unchanged.
+Multi-student lesson foundation built from the validated v1.4.3 baseline. Nicole can select one or several active students when creating or editing a lesson. One lesson record is created with one lesson_students membership per selected student, including recurring occurrences. Calendar cards summarize groups compactly and lesson details show every participant. The first student remains in legacy lessons.student_id during migration compatibility. Existing billing UI is preserved for now; per-student attendance/billing redesign follows in v1.5.1. Optional Outlook attendee invitations follow after the group lesson model is validated.
