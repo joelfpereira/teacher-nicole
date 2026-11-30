@@ -1,3 +1,3 @@
-# Teacher Nicole v1.5.1
+# Teacher Nicole v1.5.1.1
 
-Adds per-student attendance and simplified billing on top of validated v1.5 group lessons. Nicole can set Scheduled, Attended, Excused absence or Unexcused absence for each lesson participant and toggle Billed/Not billed individually. Completing a lesson converts remaining Scheduled memberships to Attended. Lesson History is simplified to completed teaching lessons/time and student-centric attendance/billing rows, with a Mark all attended billed shortcut. Group lessons remain one teaching-hour block while each student's attendance and billing remain independent. Outlook invitations remain deferred to v1.5.2.
+Lesson History ordering hotfix on the validated v1.5.1 baseline. Student sections are explicitly sorted alphabetically and each student's lesson rows are explicitly sorted newest to oldest by lesson start time after joining lesson_students memberships to lessons. Toggling Billed/Not billed or changing attendance can no longer alter row order. No billing logic, attendance logic, database, calendar, materials or Outlook behavior is changed.
