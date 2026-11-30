@@ -1,3 +1,3 @@
-# Teacher Nicole v1.5.2.1
+# Teacher Nicole v1.5.2
 
-Duplicate lesson-creation protection on the validated v1.5.2 invitation-intent baseline. New/Edit Lesson now acquires an immediate saving lock; the submit button changes to Creating… or Saving… and is disabled until completion. One-off creation carries one client-generated UUID creation_key for the whole submit attempt, backed by the unique Supabase index. Recurring-series submission is UI-locked and assigns a unique key to each legitimate occurrence. Existing group participants, per-student attendance/billing, invitation intent and Outlook lifecycle are preserved.
+Stable multi-student, attendance, per-student billing and calendar-invitation release. Promoted from the validated v1.5.2.1 duplicate-submit baseline after Microsoft invitation create/update/no-op QA passed. Student profiles support calendar email and invite preference; individual/group lessons support optional attendee invitations; duplicate lesson creation is guarded by immediate UI locking plus creation_key idempotency. The hardened outlook-update-event is deployed separately in Supabase and PATCHes only changed Microsoft Graph event properties.
