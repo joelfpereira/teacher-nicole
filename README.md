@@ -1,3 +1,3 @@
-# Teacher Nicole v1.5.1.1
+# Teacher Nicole v1.5.2 UI stage
 
-Lesson History ordering hotfix on the validated v1.5.1 baseline. Student sections are explicitly sorted alphabetically and each student's lesson rows are explicitly sorted newest to oldest by lesson start time after joining lesson_students memberships to lessons. Toggling Billed/Not billed or changing attendance can no longer alter row order. No billing logic, attendance logic, database, calendar, materials or Outlook behavior is changed.
+Adds the safe UI/data foundation for optional student calendar invitations on the validated v1.5.1.1 baseline. Student profiles now expose calendar email and default Receive lesson invitations settings. New/Edit Lesson includes an Off/On invitation intent control and previews eligibility for every selected participant. Eligible memberships store lesson_students.calendar_invite=true; others remain false. No Microsoft Graph attendee/request behavior is added yet, so this stage cannot send invitations. Existing ordering, attendance, billing, group lessons, calendar and Outlook lifecycle remain unchanged.
