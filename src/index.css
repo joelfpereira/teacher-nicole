@@ -129,3 +129,16 @@ button.recentLessonCard{appearance:none;width:100%;font:inherit;color:inherit;te
 
 /* V1.5.2.1 duplicate lesson creation protection */
 .modalCard button:disabled{cursor:not-allowed;opacity:.62}.modalCard .pill.solid:disabled{background:#527d68;border-color:#527d68}.modalCard .close:disabled{opacity:.3}
+
+/* V1.5.2.2 focused navigation and calendar clarity */
+.mobileLogin{display:none;white-space:nowrap}
+.cancelledFilter{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:0 0 12px;color:#475569;font-size:.86rem;font-weight:700;cursor:pointer}
+.cancelledFilter input{width:18px;height:18px;accent-color:#166534;cursor:pointer}
+.compactLesson.scheduled{border-left-color:#15803d;background:#dcfce7;color:#14532d}
+.compactLesson.completed{background:#ecfdf5;border-left-color:#16a34a;color:#14532d}
+.compactLesson.cancelled{background:#f1f5f9;border-left-color:#94a3b8;color:#64748b;opacity:.85}
+.compactLesson.cancelled strong{text-decoration:line-through;text-decoration-color:#94a3b8}
+.miniStatus{font-weight:800;white-space:nowrap}.miniStatus.scheduled{color:#166534}.miniStatus.completed{color:#166534}.miniStatus.cancelled{color:#475569}
+.lessonStatus{display:inline-flex;align-items:center;align-self:flex-start;font-weight:800}.lessonStatus.scheduled{background:#dcfce7;color:#166534}.lessonStatus.completed{background:#ecfdf5;color:#166534}.lessonStatus.cancelled{background:#f1f5f9;color:#475569}
+@media(max-width:800px){nav .mobileLogin{display:inline-flex;min-height:44px;padding:10px 15px;margin-left:auto;font-size:14px}nav .navlinks{display:none}nav{gap:8px}nav .brand{min-width:0;font-size:18px;white-space:nowrap}.compactLesson .compactBadges{display:flex;right:2px;bottom:2px}.compactLesson .miniStatus{font-size:.53rem;padding:2px 3px}.compactLesson .miniBadge{display:none}}
+@media(max-width:350px){nav{padding:12px}nav .brand{font-size:16px}nav .mobileLogin{padding:9px 12px}}
