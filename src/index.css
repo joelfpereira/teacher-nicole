@@ -142,3 +142,21 @@ button.recentLessonCard{appearance:none;width:100%;font:inherit;color:inherit;te
 .lessonStatus{display:inline-flex;align-items:center;align-self:flex-start;font-weight:800}.lessonStatus.scheduled{background:#dcfce7;color:#166534}.lessonStatus.completed{background:#ecfdf5;color:#166534}.lessonStatus.cancelled{background:#f1f5f9;color:#475569}
 @media(max-width:800px){nav .mobileLogin{display:inline-flex;min-height:44px;padding:10px 15px;margin-left:auto;font-size:14px}nav .navlinks{display:none}nav{gap:8px}nav .brand{min-width:0;font-size:18px;white-space:nowrap}.compactLesson .compactBadges{display:flex;right:2px;bottom:2px}.compactLesson .miniStatus{font-size:.53rem;padding:2px 3px}.compactLesson .miniBadge{display:none}}
 @media(max-width:350px){nav{padding:12px}nav .brand{font-size:16px}nav .mobileLogin{padding:9px 12px}}
+
+/* V1.5.2.3: distinct, accessible calendar status palette */
+.compactLesson.scheduled{background:#dbeafe!important;border-left-color:#60a5fa!important;color:#1e40af!important;opacity:1}
+.compactLesson.completed{background:#dcfce7!important;border-left-color:#4ade80!important;color:#166534!important;opacity:1}
+.compactLesson.cancelled{background:#f1f5f9!important;border-left-color:#cbd5e1!important;color:#64748b!important;opacity:.88}
+.compactLesson.scheduled .compactTime,.compactLesson.scheduled .compactStudent,.compactLesson.scheduled strong{color:#1e40af}
+.compactLesson.completed .compactTime,.compactLesson.completed .compactStudent,.compactLesson.completed strong{color:#166534}
+.compactLesson.cancelled .compactTime,.compactLesson.cancelled .compactStudent,.compactLesson.cancelled strong{color:#64748b}
+.compactLesson .miniStatus.scheduled{background:#eff6ff;color:#1e40af}
+.compactLesson .miniStatus.completed{background:#f0fdf4;color:#166534}
+.compactLesson .miniStatus.cancelled{background:#e2e8f0;color:#475569}
+.lessonStatus.scheduled{background:#dbeafe!important;color:#1e40af!important}
+.lessonStatus.completed{background:#dcfce7!important;color:#166534!important}
+.lessonStatus.cancelled{background:#f1f5f9!important;color:#64748b!important}
+
+/* V1.5.2.4 mobile calendar navigation and student empty states */
+.weekToolbar .navArrow{display:none}.emptyRecent{padding:20px;background:#fffaf4;border:1px solid #e2e8f0;border-radius:16px}.emptyRecent p{line-height:1.6}.dashboardHomework .mutedText{font-weight:400;color:#64748b}
+@media(max-width:700px){.weekToolbar{display:grid!important;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:8px}.weekToolbar .pill{min-height:44px;min-width:44px;padding:8px 10px;display:flex;align-items:center;justify-content:center}.weekToolbar .pill:last-child{justify-self:end}.weekToolbar .navArrow{display:inline;font-size:24px;line-height:1}.weekToolbar .navWord{display:none}.weekToolbar .todayWeek{min-height:44px;padding:8px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}.weekRange{text-align:center;font-weight:800;margin-bottom:10px}}
