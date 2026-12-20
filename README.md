@@ -1,26 +1,26 @@
-# Teacher Nicole V1.5.3 - Google Meet links
+# Teacher Nicole V1.5.3.1 - Material management
 
-This is the simplified release built on V1.5.2.4. No Google OAuth or automatic Meet creation.
+Changes ONLY material management, based on V1.5.3.
 
-- Nicole can save an optional regular Google Meet URL on a student's profile.
-- When creating or editing a lesson, she can paste a new Google Meet URL or select the student's saved URL for an individual lesson.
-- Group lessons require explicit entry of a shared link.
-- Nicole sees Start lesson and assigned students see Join lesson, except on cancelled lessons.
-- Existing scheduling, billing, student access, calendar and Outlook integration code remains unchanged except the lesson form now stores the meeting fields.
+## Required before deploying
+Run `supabase/20261220_material_management.sql` in Supabase SQL Editor, after reviewing the schema assumptions below. This is a database migration and adds two admin-only RPC functions. No Outlook or Google Meet changes.
 
-## Prerequisite
-The Supabase `profiles` table must already have `default_meeting_provider` and `default_meeting_url`, and `lessons` must have `meeting_provider` and `meeting_url`. These were added in the V1.5.3 migration previously completed. Existing RLS must allow Nicole to update profiles and lessons, and students to read only their assigned lessons.
+Schema assumptions (inspect in Supabase before running): `public.materials.id` is bigint, `public.materials.student_id` is uuid, `public.lesson_materials.material_id` references materials.id, `public.profiles.id` is uuid and role='admin' identifies Nicole. The `student-materials` Storage bucket is private.
 
-## Outlook limitation
-The deployed Outlook create function may include a link for new one-off events. The old Outlook update function is intentionally unchanged. If Nicole changes/removes a link on an existing Outlook-linked lesson, the Outlook invitation body may retain the old link. Use Teacher Nicole's Join button as the authoritative link for edits. Do not deploy the saved draft update function.
+## Features
+- Student profile: **Remove from student** unassigns a material, clears its lesson links, and keeps its file/record in the admin Materials library.
+- Admin Materials library: filter **Unassigned materials** and **Delete permanently**, with confirmation. Database removal and lesson unlinking occur in one transaction via an admin-checked RPC. The frontend then requests Storage deletion for uploaded files.
+- External links delete their database record, not the remote website.
 
-## Deployment
-Upload the contents of this ZIP to the existing GitHub project root, retaining the `src` and `public` folders. Keep Vercel environment variables unchanged. Version 1.5.2.4 is the rollback baseline.
+## Storage caveat
+Supabase Storage deletion uses Nicole's authenticated client and requires a matching Storage DELETE policy. If Storage removal fails, the UI reports the orphaned file. A storage failure does not restore the deleted material record. Verify the existing bucket policy before performing a permanent deletion. Test with disposable files first.
 
-## Quick smoke test
-1. Open a student profile and save a valid https://meet.google.com/ URL.
-2. Create a lesson for that student, click Use student's regular link, and save.
-3. Open lesson details as Nicole and as that student: Start / Join lesson should appear.
-4. Edit a different lesson with a new link, and confirm it does not overwrite the student's regular link.
-5. Create a group lesson with a shared link. Confirm only assigned students can see it.
-6. Check a cancelled lesson does not offer Join, and billing/attendance remain functional.
+## Testing
+1. Run migration and confirm successful SQL execution.
+2. Create disposable file and external link for Test Student.
+3. Remove each from student, verify they disappear from student profile and lesson links but appear under Materials > Unassigned materials.
+4. Delete a disposable external link from Materials and verify it disappears.
+5. Delete a disposable uploaded file and verify it is absent in Supabase Storage bucket `student-materials`.
+6. Confirm students cannot call either RPC, and attendance, billing, calendar, Outlook and Google Meet still work.
+
+Rollback frontend: V1.5.3. Database migration is additive except for making student_id nullable and should be reviewed separately if rollback is needed.
